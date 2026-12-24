@@ -1,6 +1,6 @@
 # Data Directory
 
-Datasets are not included in this anonymous code release.
+Datasets are not included in this repository.
 
 Expected local layout:
 

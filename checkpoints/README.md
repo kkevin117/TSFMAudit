@@ -1,6 +1,6 @@
 # Checkpoints Directory
 
-Model checkpoints and downloaded weights are not included in this anonymous repository.
+Model checkpoints and downloaded weights are not included in this repository.
 
 Use `CHECKPOINT_ROOT` to point scripts to local checkpoints:
 

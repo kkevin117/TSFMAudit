@@ -1,0 +1,7 @@
+TSFMAudit
+Copyright 2026 The TSFMAudit Authors
+
+This product includes software adapted from Kairos
+(https://github.com/foundation-model-research/Kairos), licensed under the
+Apache License, Version 2.0. The adapted and modified parts are in
+tsfmaudit/models/kairos.py.

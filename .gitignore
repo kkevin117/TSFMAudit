@@ -44,9 +44,7 @@ logs/
 outputs/
 outputs*/
 
-results/*
-!results/
-!results/README.md
+results/
 
 checkpoints/*
 !checkpoints/
@@ -61,10 +59,7 @@ metadata/*
 !metadata/README.md
 !metadata/chronos_datasets_names.txt
 !metadata/timesfm_data.txt
-
-experiments/*
-!experiments/
-!experiments/README.md
+!metadata/window_manifest.json
 
 # External upstream repos cloned into the workspace
 external/
@@ -89,3 +84,6 @@ external/
 *.tar
 *.tar.gz
 *.tgz
+
+# Frozen audit labels are part of the protocol
+!metadata/audit_labels.csv

@@ -1,12 +1,13 @@
-# Metadata Directory
+# Metadata
 
-Optional neutral metadata files can be placed here for dataset-name matching used by some model-specific scripts.
+| File | Content |
+|---|---|
+| `audit_labels.csv` | Frozen exposure-proxy label of each audited (candidate, dataset) pair: 137 datasets, 1 = leaked. Row order matters: splits are generated from it. |
+| `window_manifest.json` | Arrow shard and SHA-256 of the windows used for each audited dataset. |
+| `chronos_datasets_names.txt` | Names behind the Chronos and TiRex labels. |
+| `timesfm_data.txt` | Names behind the TimesFM labels. |
 
-Expected optional files:
-
-```text
-metadata/chronos_datasets_names.txt
-metadata/timesfm_data.txt
-```
-
-These files are not required for import or static checks. They can also be specified with `CHRONOS_LEAKED_NAMES_FILE`, `TIREX_LEAKED_NAMES_FILE`, or `TIMESFM_LEAKED_NAMES_FILE`.
+Labels are proxies derived from public documentation, not verified training
+membership. The rules are in `tsfmaudit/labels.py`; `tests/test_audit.py` checks
+that they reproduce the table. Moirai-1 is the exception: its rule needs a local
+LOTSA copy (`LOTSA_DATA_ROOT`) and is not covered by the tests.

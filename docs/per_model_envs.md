@@ -17,6 +17,15 @@ export OUTPUT_DIR=outputs
 export CHECKPOINT_ROOT=/path/to/checkpoints
 ```
 
+The lightweight references (`scratch_cnn`, `scratch_transformer`, `stat`), the
+audit and the tests only need `requirements.txt`:
+
+```bash
+conda create -n tsfmaudit python=3.10 -y
+conda activate tsfmaudit
+pip install -r requirements.txt
+```
+
 If you want the GIFT-Eval package itself inside an environment, clone it
 *outside* the repository and install in editable mode:
 
@@ -39,7 +48,7 @@ pip install -r requirements.txt
 pip install chronos-forecasting
 
 export CHRONOS_MODEL=amazon/chronos-bolt-base
-bash scripts/run_chronos.sh
+python run_probe.py --model chronos
 ```
 
 ## Kairos
@@ -60,7 +69,7 @@ pip install gluonts==0.14.4 python-dotenv datasets==3.5.1
 
 export KAIROS_REPO=$PWD/external/Kairos
 export KAIROS_MODEL=mldi-lab/Kairos_50m
-bash scripts/run_kairos.sh
+python run_probe.py --model kairos
 ```
 
 ## Moirai-1
@@ -76,7 +85,7 @@ pip install uni2ts
 pip install gluonts==0.15.1
 
 export MOIRAI_MODEL=Salesforce/moirai-1.0-R-small
-bash scripts/run_moirai1.sh
+python run_probe.py --model moirai1
 ```
 
 ## Moirai-2
@@ -92,7 +101,7 @@ pip install uni2ts
 pip install gluonts==0.15.1
 
 export MOIRAI2_MODEL=Salesforce/moirai-2.0-R-small
-bash scripts/run_moirai2.sh
+python run_probe.py --model moirai2
 ```
 
 ## TimesFM 2.0
@@ -105,14 +114,11 @@ conda create -n tsfm-timesfm python=3.11 -y
 conda activate tsfm-timesfm
 
 pip install -r requirements.txt
-pip install "timesfm[torch]"
+pip install "timesfm[torch]==1.3.0"   # 2.x dropped the TimesFm/TimesFmHparams API
 
 export TIMESFM_MODEL=google/timesfm-2.0-500m-pytorch
-bash scripts/run_timesfm.sh
+python run_probe.py --model timesfm
 ```
-
-To use the Python 3.10 / PAX path instead, replace the install command
-with `pip install "timesfm[pax]"` in a Python 3.10 env.
 
 ## TiRex
 
@@ -129,10 +135,10 @@ conda create -c conda-forge \
 conda activate tsfm-tirex
 
 pip install -r requirements.txt
-pip install "tirex-ts[all]==1.3.0"
+pip install "tirex-ts[all]==1.2.0"
 
 export TIREX_MODEL=NX-AI/TiRex
-bash scripts/run_tirex.sh
+python run_probe.py --model tirex
 ```
 
 If you use a local TiRex checkout instead of the PyPI package, set
@@ -140,25 +146,31 @@ If you use a local TiRex checkout instead of the PyPI package, set
 
 ## VisionTS
 
-Defaults: `VISIONTS_ARCH=mae_base`, checkpoint directory variable
-`VISIONTS_CKPT_DIR`. VisionTS follows the VisionTS package's own
-instructions rather than a GIFT-Eval notebook.
+Defaults: `VISIONTS_ARCH=mae_base`; `VISIONTS_CKPT_DIR` must contain
+`mae_visualize_vit_base.pth`. The upstream recipe pins torch 1.7.1, which this
+repository does not support (torch >= 2.1 is needed). The reported traces were
+reproduced with Python 3.10 and a recent torch.
 
 ```bash
-conda create -n tsfm-visionts python=3.8.18 -y
+conda create -n tsfm-visionts python=3.10 -y
 conda activate tsfm-visionts
 
-pip install torch==1.7.1 torchvision==0.8.2 -f https://download.pytorch.org/whl/torch_stable.html
-pip install timm==0.3.2
+pip install -r requirements.txt
 pip install visionts
-pip install numpy pandas scikit-learn pyarrow gluonts==0.15.1
 
 export VISIONTS_ARCH=mae_base
 export VISIONTS_CKPT_DIR=$CHECKPOINT_ROOT/visionts
-bash scripts/run_visionts.sh
+python run_probe.py --model visionts
 ```
 
-If your CUDA driver does not support the old PyTorch wheel, install a
-locally supported PyTorch build first and then install `visionts`; minor
-numerical differences may occur relative to the original VisionTS
-evaluation environment.
+## Versions used for verification
+
+| Model | Python | torch | Package |
+|---|---|---|---|
+| Chronos | 3.10 | 2.9.1 | chronos-forecasting 2.0.0 |
+| Kairos | 3.10 | 2.6.0 | source checkout |
+| Moirai-1 / Moirai-2 | 3.10 | 2.9.1 | uni2ts 2.0.0 |
+| TimesFM 2.0 | 3.11 | 2.6.0 | timesfm 1.3.0 |
+| TiRex | 3.11 | 2.9.1 | tirex-ts 1.2.0 |
+| VisionTS | 3.10 | 2.9.1 | visionts 1.0.1 |
+| ScratchCNN / ScratchTransformer / Stat | 3.10 | 2.9.1 | statsmodels 0.14.5 |
